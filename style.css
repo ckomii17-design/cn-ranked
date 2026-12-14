@@ -1,0 +1,16 @@
+
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070c12;color:#e5e9f1;font:13px Arial,Helvetica,sans-serif}
+body{background-image:linear-gradient(90deg,rgba(8,12,20,.96),rgba(8,13,22,.55),rgba(8,12,20,.96)),url('background.svg');background-size:cover;background-position:center}
+.frame{max-width:980px;margin:9px auto;padding:10px 17px 12px;border:1px solid #6f562e;background:linear-gradient(#101b28ed,#09101af2);box-shadow:0 0 0 3px #070d15,0 0 28px #000}
+.ornament{text-align:center;color:#baa16c;letter-spacing:9px;font-size:12px}
+.masthead{text-align:center;border-bottom:1px solid #6c5434;padding-bottom:7px}.masthead h1{margin:2px 0;color:#ead19a;text-shadow:0 1px 0 #5c3c0e,0 0 13px #b58b3166;font-family:Georgia,serif;font-size:24px;letter-spacing:2px}.masthead h2{color:#f3f5f8;letter-spacing:5px;font:700 12px Arial;margin:4px 0}
+.notice{text-align:center;color:#9aa8b7;font-size:10px;margin:6px 0}
+table{width:100%;border-spacing:0;border-collapse:collapse;table-layout:fixed}th{background:#1b2734;color:#e9c678;font:700 11px Arial;letter-spacing:1px;text-transform:uppercase;padding:7px 3px;border-bottom:1px solid #80613d}
+td{padding:1px 3px;text-align:center;border-bottom:1px solid #263441;height:31px;font-size:12px}tbody tr:nth-child(even){background:rgba(38,49,62,.45)}tbody tr:nth-child(odd){background:rgba(14,24,36,.75)}
+tbody tr.first{background:linear-gradient(90deg,#54402188,#26231955)}tbody tr.second{background:linear-gradient(90deg,#67717b66,#151d2955)}tbody tr.third{background:linear-gradient(90deg,#824c3166,#191c2955)}
+.place{width:44px;color:#c5cfdd;font-weight:bold}.first .place,.first .player{color:#f5d477}.second .place,.second .player{color:#d8e0ec}.third .place,.third .player{color:#e0a57b}
+.player{text-align:left;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k,.d{width:53px;color:#dbe4ee}.rank{width:235px;text-align:left;white-space:nowrap}.lp{width:68px;font-weight:bold;color:#f3cd71}
+.emblem{display:inline-block;width:29px;height:29px;vertical-align:middle;background-image:url('ranks.svg');background-repeat:no-repeat;background-size:290px 29px;margin-right:6px}
+.footer{border-top:1px solid #856a41;margin-top:8px;text-align:center;color:#e9c678;font-weight:bold;letter-spacing:2px;padding:8px 0 0}.sub{color:#95a7b7;font-weight:normal;font-size:10px;letter-spacing:2px;margin-top:4px}
+.first td,.second td,.third td{height:34px}
+@media(max-width:600px){.frame{padding:7px 6px;margin:0}.masthead h1{font-size:17px}.rank{width:125px;font-size:10px}.k,.d{width:29px}.lp{width:38px}.place{width:25px}td{font-size:10px}.emblem{margin-right:2px}}
