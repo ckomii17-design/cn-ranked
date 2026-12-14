@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Competitive Nation — Ranked Top 15</title><link rel="stylesheet" href="style.css"></head><body><main class="frame"><div class="ornament">◆ ★ ◆</div><header class="masthead"><h1>CN — COMPETITIVE NATION</h1><h2>RANKED TOP 15</h2></header><div class="notice" id="notice">DESIGN PREVIEW — SAMPLE PLAYERS (NOT SERVER DATA)</div><table><thead><tr><th class="place">#</th><th style="text-align:left">PLAYER</th><th class="k">K</th><th class="d">D</th><th class="rank">RANK</th><th class="lp">LP</th></tr></thead><tbody id="players"></tbody></table><footer class="footer">cs.competitivenation.ro<div class="sub">CN Ranked System</div></footer></main><script>
+(function(){
+var tiers=['Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'];
+var divisions=['IV','III','II','I'];
+var demo=[["sNk^",142,67,3099],["nVidia",138,71,2939],["dReaM",131,69,2779],["zEuS",127,72,2619],["k1ller",123,76,2459],["R3KT",119,78,2299],["PuNcT",117,80,2139],["m0rT4L",114,77,1979],["alexxx",111,73,1819],["DaniMocanu",108,75,1659],["sh0tgun",105,72,1499],["qwerty",102,69,1339],["ionut123",100,71,1179],["Radu",97,68,1019],["andrei123",94,66,859]];
+function rank(lp){var r=Math.min(30,Math.max(0,Math.floor(lp/100)));return r<=27?[Math.floor(r/4),tiers[Math.floor(r/4)]+' '+divisions[r%4]]:[r-21,tiers[r-21]];}
+function node(tag,cls,value){var x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x;}
+function putRow(row,i){
+var lp=Math.max(0,Math.min(3099,parseInt(row[3],10)||0)),r=rank(lp),tr=node('tr',i===0?'first':i===1?'second':i===2?'third':'');
+tr.appendChild(node('td','place',('0'+(i+1)).slice(-2)));
+tr.appendChild(node('td','player',String(row[0]).slice(0,31)));
+tr.appendChild(node('td','',String(Math.max(0,parseInt(row[1],10)||0))));
+tr.appendChild(node('td','',String(Math.max(0,parseInt(row[2],10)||0))));
+var cell=node('td','rank'),em=node('span','emblem');em.style.backgroundPosition='-'+(29*r[0])+'px 0';cell.appendChild(em);cell.appendChild(document.createTextNode(r[1]));tr.appendChild(cell);
+tr.appendChild(node('td','lp',String(lp%100)));return tr;
+}
+var list=demo,raw='';
+try{raw=new URLSearchParams(location.search).get('p')||'';}catch(e){var m=location.search.match(/[?&]p=([^&]*)/);if(m)raw=decodeURIComponent(m[1].replace(/\+/g,' '));}
+if(raw){
+var parsed=raw.split(';').slice(0,15).map(function(r){var a=r.split('~');if(a.length!==4)return null;return[a[0].replace(/_/g,' '),a[1],a[2],a[3]];}).filter(Boolean);
+if(parsed.length){list=parsed;document.getElementById('notice').textContent='SERVER RANKING — RECEIVED FROM CN TOP 15';}
+}
+var body=document.getElementById('players');list.forEach(function(r,i){body.appendChild(putRow(r,i));});
+})();
+</script></body></html>
